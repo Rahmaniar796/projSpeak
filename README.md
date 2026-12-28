@@ -12,7 +12,7 @@ scores with standard errors and reliabilities.
 
 ```r
 install.packages("remotes")
-remotes::install_github("Rahmaniar796/projSpeak")
+remotes::install_github("DPBL635/projSpeak")
 ```
 
 Requires R 4.0.0 or later. The only non-base dependency is Matrix, which
@@ -70,4 +70,4 @@ in `vignettes/projSpeak.Rmd`.
 
 ## License
 
-GPL-3. Please report problems at https://github.com/Rahmaniar796/projSpeak/issues.
+GPL-3. Please report problems at https://github.com/DPBL635/projSpeak/issues.
