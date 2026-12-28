@@ -1,0 +1,66 @@
+---
+title: "Separating individual proficiency from project quality"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Separating individual proficiency from project quality}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6, fig.height = 4)
+```
+
+All data in this vignette are simulated.
+
+## Data
+
+Two tables are needed. `ind` has one row per student, task, and rater. The
+column `group` is empty (`NA`) for tasks that the student performs alone.
+`prod` has one row per group product and rater.
+
+```{r}
+library(projSpeak)
+set.seed(2026)
+s <- ps_sim(n = 120, group_size = 4, projects = 1, solo_tasks = 1, raters = 3,
+            scale = c(1, 5))
+head(s$ind, 3)
+head(s$prod, 3)
+```
+
+## Check the design first
+
+```{r}
+K <- paste0("K", 1:5); P <- paste0("P", 1:4)
+ps_design(s$ind, s$prod, K, P)
+```
+
+Without a solo task or regrouping, a strong group cannot be told apart from
+helpful group conditions, except by assuming that groups were formed at random.
+
+## Fit
+
+```{r}
+fit <- projspeak(s$ind, s$prod, K, P)
+summary(fit)
+```
+
+`lambda` is the change in an individual's project rating when product quality
+rises by one unit. `beta` links product quality to the mean proficiency of the
+members.
+
+```{r}
+head(fit$persons, 4)
+plot(fit)
+```
+
+## Plan the next assessment
+
+```{r}
+ps_dstudy(fit, raters = 1:3, solo_tasks = 0:1, n_groups = 20)
+```
+
+## Excel template
+
+`ps_read_template()` reads the workbook in
+`system.file("extdata", "template.xlsx", package = "projSpeak")`.

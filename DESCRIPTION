@@ -1,0 +1,22 @@
+Package: projSpeak
+Type: Package
+Title: Separating Individual Speaking Proficiency from Group Project Quality
+Version: 0.1.0
+Authors@R: person("Rahmaniar796", email = "niarmahmuddin@gmail.com", role = c("aut", "cre"))
+Description: Fits a joint linear mixed model to analytic ratings of individual
+    speakers and of the group products they create in project-based assessment.
+    The model separates each student's speaking proficiency from the influence
+    of the quality of the group product, from other group effects, and from
+    rater severity. It returns adjusted proficiency scores with standard
+    errors and reliabilities, variance components, a test of group influence,
+    a check of the rating design, and projections of reliability for planned
+    designs. A simulator for ratings with known parameters is included.
+License: GPL-3
+URL: https://github.com/Rahmaniar796/projSpeak
+BugReports: https://github.com/Rahmaniar796/projSpeak/issues
+Encoding: UTF-8
+Depends: R (>= 4.0.0)
+Imports: graphics, Matrix, stats, utils
+Suggests: knitr, readxl, rmarkdown, testthat (>= 3.0.0)
+VignetteBuilder: knitr
+Config/testthat/edition: 3
