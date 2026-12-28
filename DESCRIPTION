@@ -2,7 +2,7 @@ Package: projSpeak
 Type: Package
 Title: Separating Individual Speaking Proficiency from Group Project Quality
 Version: 0.1.0
-Authors@R: person("Rahmaniar796", email = "niarmahmuddin@gmail.com", role = c("aut", "cre"))
+Authors@R: person("Rahmaniar", email = "niarmahmuddin@gmail.com", role = c("aut", "cre"))
 Description: Fits a joint linear mixed model to analytic ratings of individual
     speakers and of the group products they create in project-based assessment.
     The model separates each student's speaking proficiency from the influence
